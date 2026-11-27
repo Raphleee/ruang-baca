@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="id" data-gaya="3">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Creator Labs — Portal Belajar AI</title>
+<meta name="description" content="Template, video, dan artikel untuk kreator yang membangun karya dengan AI.">
+<meta name="author" content="Muhammad Rafli Zakaria">
+<meta name="copyright" content="© 2026 Muhammad Rafli Zakaria">
+<meta name="theme-color" content="#141019">
+<meta property="og:title" content="AI Creator Labs — Portal Belajar AI">
+<meta property="og:description" content="Template, video, dan artikel untuk kreator yang membangun karya dengan AI.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23141019' stroke='%23dbb6bb'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia' font-style='italic' font-size='17' fill='%23ece4d4'%3Ea%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ibarra+Real+Nova:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Gantari:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-rak="c4630333bf">
+<a class="skip" href="#main">Langsung ke konten</a>
+<div class="atmos" aria-hidden="true"><canvas id="scene"></canvas><div class="veil"></div><div class="vignette"></div><div class="grain"></div><canvas id="particles"></canvas></div>
+<div class="page">
+<header class="topbar">
+  <a class="brand" href="index.html"><b>AI Creator</b><i>Labs</i></a>
+  <button class="topbar__note waktu" id="waktu" type="button">Portal belajar terbuka</button>
+</header>
+<main id="main">
+<section class="hero enter" aria-labelledby="hero-title">
+  <span class="kicker">Ruang baca untuk kreator AI</span>
+  <h1 class="title" id="hero-title">AI Creator <em>Labs</em></h1>
+  <p class="lede">Pilih jalurmu: jelajahi resource siap pakai, tonton kelas video, atau baca artikel per topik.</p>
+  <nav aria-label="Navigasi utama"><ul class="tabs"><li><a href="resources.html">Resources</a></li><li><a href="knowledges.html">Knowledges</a></li><li><a href="articles.html">Articles</a></li></ul></nav>
+  <div class="chips" aria-label="Topik populer"><button class="chip" type="button" data-shortcut="Prompting dasar">Prompting dasar</button><button class="chip" type="button" data-shortcut="Video pendek">Video pendek</button><button class="chip" type="button" data-shortcut="Thumbnail">Thumbnail</button><button class="chip" type="button" data-shortcut="Voice-over">Voice-over</button><button class="chip" type="button" data-shortcut="Otomasi">Otomasi</button><button class="chip" type="button" data-shortcut="Harga jasa">Harga jasa</button></div>
+  <form class="ask" id="ask" aria-label="Tanya pustakawan">
+    <label class="ask__box" for="ask-input">
+      <span class="sr">Tanya pustakawan</span>
+      <input class="ask__input" id="ask-input" type="search" autocomplete="off" placeholder="Mau belajar apa hari ini?">
+      <button class="ask__send" type="submit" aria-label="Kirim pertanyaan"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </label>
+    <p class="ask__hint">Tanya pustakawan, misalnya “aku pemula, mulai dari mana?”. Jawaban disusun dari 12 resource, 9 video, dan 13 artikel di portal ini.</p>
+    <div class="chat" id="chat" hidden aria-live="polite" aria-label="Percakapan dengan pustakawan"></div>
+  </form>
+</section>
+
+<section class="statement" aria-label="Moto portal"><p class="statement__text">Ambil satu template, tonton satu kelas, baca satu artikel. Lalu buat karya pertamamu dengan <em>AI</em> hari ini juga.</p></section>
+<section class="band about" aria-labelledby="about-title">
+  <div class="band__in about__grid">
+    <div>
+      <p class="band__label">Tentang portal</p>
+      <h2 class="band__title" id="about-title">Satu ruang belajar untuk kreator yang bekerja dengan <em>AI</em></h2>
+    </div>
+    <div class="about__text">
+      <p>AI Creator Labs mengumpulkan materi belajar yang biasanya tercecer di banyak tempat: template yang bisa langsung dipakai, kelas video singkat, dan artikel yang menjawab satu pertanyaan dengan tuntas.</p>
+      <p>Portal ini terbuka untuk publik. Isinya disusun untuk kreator konten, desainer, dan pekerja lepas yang ingin memakai AI dalam pekerjaan sehari-hari.</p>
+      <p class="about__count" id="about-count"></p>
+    </div>
+    <figure class="about__visual room-ix">
+      <div class="room-layer"><canvas class="mini-scene" aria-hidden="true"></canvas>
+        <a class="spot" href="resources.html" style="left:21%;top:40%"><span class="spot__dot"></span><span class="spot__label">Rak buku <b>Resources</b></span></a>
+        <a class="spot" href="knowledges.html" style="left:48%;top:70%"><span class="spot__dot"></span><span class="spot__label">Laptop <b>Knowledges</b></span></a>
+        <a class="spot spot--left" href="articles.html" style="left:78%;top:38%"><span class="spot__dot"></span><span class="spot__label">Jendela <b>Articles</b></span></a>
+        <button class="spot spot--lamp" type="button" aria-pressed="true" style="left:62%;top:52%"><span class="spot__dot"></span><span class="spot__label">Lampu <b>Matikan</b></span></button>
+      </div>
+      <figcaption>Ruang baca yang selalu terbuka <span>Ketuk benda di ruangan untuk menjelajah</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band paths" aria-labelledby="paths-title">
+  <div class="band__in">
+    <p class="band__label">Jalur belajar</p>
+    <h2 class="band__title" id="paths-title">Mulai dari yang paling kamu butuhkan</h2>
+    <div class="paths__grid">
+      <article class="path" style="--tone:#b9a8ff">
+        <h3 class="path__name"><a href="resources.html">Resources</a></h3>
+        <p class="path__desc">Template, panduan, dan referensi siap pakai.</p>
+        <ul class="path__list" data-preview="resources"></ul>
+        <a class="path__more" href="resources.html">Lihat semua resource</a>
+      </article>
+      <article class="path" style="--tone:#f2a8b2">
+        <h3 class="path__name"><a href="knowledges.html">Knowledges</a></h3>
+        <p class="path__desc">Kelas video singkat, disusun per topik.</p>
+        <ul class="path__list" data-preview="knowledges"></ul>
+        <a class="path__more" href="knowledges.html">Lihat semua video</a>
+      </article>
+      <article class="path" style="--tone:#8fd8c9">
+        <h3 class="path__name"><a href="articles.html">Articles</a></h3>
+        <p class="path__desc">Artikel yang dikelompokkan per tag.</p>
+        <ul class="path__list" data-preview="articles"></ul>
+        <a class="path__more" href="articles.html">Lihat semua artikel</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band shelf" id="rak" aria-labelledby="shelf-title">
+  <div class="band__in">
+    <p class="band__label">Rak saya</p>
+    <h2 class="band__title" id="shelf-title">Materi yang kamu simpan</h2>
+    <div class="shelf__list" id="shelf-list"></div>
+  </div>
+</section>
+
+<section class="band plan" id="rencana" aria-labelledby="plan-title">
+  <div class="band__in plan__grid">
+    <div>
+      <p class="band__label">Rencana belajar</p>
+      <h2 class="band__title" id="plan-title">Susun rencana belajar tiga minggu</h2>
+      <p class="band__lede">Isi tujuan, level, dan waktu luangmu. Portal akan memilihkan materi yang cocok dari koleksi di sini, minggu demi minggu.</p>
+    </div>
+    <form class="plan__form" id="plan-form" novalidate>
+      <div class="field">
+        <label for="plan-name">Nama panggilan <span class="opt">(opsional)</span></label>
+        <input id="plan-name" name="name" type="text" autocomplete="given-name" maxlength="40" placeholder="Contoh: Raka">
+      </div>
+      <div class="field">
+        <label for="plan-goal">Tujuan utama</label>
+        <select id="plan-goal" name="goal" required>
+          <option value="">Pilih tujuan</option>
+          <option value="prompting">Menulis prompt yang tepat sasaran</option>
+          <option value="video">Membuat video pendek dengan AI</option>
+          <option value="desain">Membuat thumbnail dan visual</option>
+          <option value="otomasi">Mengotomasi alur konten</option>
+          <option value="bisnis">Menjual jasa konten AI</option>
+        </select>
+        <p class="field__err" id="plan-goal-err" hidden>Pilih satu tujuan dulu.</p>
+      </div>
+      <fieldset class="field">
+        <legend>Level saat ini</legend>
+        <div class="seg">
+          <input type="radio" id="lv-1" name="level" value="Pemula" checked><label for="lv-1">Pemula</label>
+          <input type="radio" id="lv-2" name="level" value="Menengah"><label for="lv-2">Menengah</label>
+          <input type="radio" id="lv-3" name="level" value="Lanjut"><label for="lv-3">Lanjut</label>
+        </div>
+      </fieldset>
+      <fieldset class="field">
+        <legend>Waktu belajar per minggu</legend>
+        <div class="seg">
+          <input type="radio" id="tm-1" name="time" value="1" checked><label for="tm-1">1–2 jam</label>
+          <input type="radio" id="tm-2" name="time" value="2"><label for="tm-2">3–5 jam</label>
+          <input type="radio" id="tm-3" name="time" value="3"><label for="tm-3">Lebih dari 5 jam</label>
+        </div>
+      </fieldset>
+      <button class="btn btn--solid" type="submit">Susun rencana</button>
+    </form>
+    <div class="plan__out" id="plan-out" hidden aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="band steps" aria-labelledby="steps-title">
+  <div class="band__in">
+    <p class="band__label">Cara memakai</p>
+    <h2 class="band__title" id="steps-title">Tiga langkah, tanpa perlu membuat akun</h2>
+    <ol class="steps__list">
+      <li><h3>Pilih jalur</h3><p>Buka Resources, Knowledges, atau Articles, atau ketik pertanyaan di kolom pencarian.</p></li>
+      <li><h3>Pelajari satu materi</h3><p>Setiap kartu membuka ringkasan materi lengkap dengan poin yang akan kamu dapat.</p></li>
+      <li><h3>Tandai yang selesai</h3><p>Tekan “Tandai sudah dipelajari”. Progresmu tersimpan di perangkat ini.</p></li>
+    </ol>
+    <div class="progress" id="progress"></div>
+  </div>
+</section>
+
+<section class="band latest" aria-labelledby="latest-title">
+  <div class="band__in">
+    <p class="band__label">Artikel terbaru</p>
+    <h2 class="band__title" id="latest-title">Baru saja diterbitkan</h2>
+    <ul class="articles latest__list" id="latest-list"></ul>
+  </div>
+</section>
+
+<section class="band faq" aria-labelledby="faq-title">
+  <div class="band__in faq__grid">
+    <div>
+      <p class="band__label">Tanya jawab</p>
+      <h2 class="band__title" id="faq-title">Yang sering ditanyakan</h2>
+    </div>
+    <div class="faq__list">
+      <details><summary>Apakah perlu mendaftar untuk membuka materi?</summary><p>Tidak. Portal ini publik, jadi semua halaman bisa dibuka langsung.</p></details>
+      <details><summary>Di mana progres belajarku disimpan?</summary><p>Di browser perangkat yang kamu pakai. Progres tidak dikirim ke mana pun, jadi tidak ikut pindah bila kamu membuka portal dari perangkat lain.</p></details>
+      <details><summary>Bagaimana rencana belajar disusun?</summary><p>Portal mencocokkan tujuan dan levelmu dengan kategori, topik, dan tag materi yang ada, lalu membaginya ke tiga minggu sesuai waktu luangmu.</p></details>
+      <details><summary>Materi untuk level apa saja yang tersedia?</summary><p>Ada materi pemula, menengah, dan lanjut. Levelnya tertulis di setiap kartu resource dan video.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="foot__brand"><a class="brand" href="index.html"><b>AI Creator</b><i>Labs</i></a><p>Portal belajar terbuka untuk kreator yang bekerja dengan AI.</p></div>
+  <div><h2>Jelajahi</h2><ul><li><a href="resources.html">Resources</a></li><li><a href="knowledges.html">Knowledges</a></li><li><a href="articles.html">Articles</a></li></ul></div>
+  <div><h2>Topik</h2><ul><li><a href="articles.html?tag=prompting">Prompting</a></li><li><a href="articles.html?tag=video">Video AI</a></li><li><a href="articles.html?tag=bisnis">Bisnis Kreator</a></li></ul></div>
+  <div><h2>Portal</h2><ul><li><a href="index.html#rencana">Rencana belajar</a></li><li><a href="index.html#rak">Rak saya</a></li><li><a href="#" data-tour-start>Lihat tur singkat</a></li><li><a href="index.html">Beranda</a></li></ul></div>
+  <p class="foot__base">Desain dan kode © 2026 Muhammad Rafli Zakaria. Dibuat untuk lomba AI Creator Labs di Monetin. Hak cipta tetap pada pembuat sampai ada kesepakatan tertulis.</p>
+</footer>
+</div>
+<dialog id="detail" aria-labelledby="dlg-title" tabindex="-1"><div class="dlg"><div class="dlg__top"><span class="dlg__crumb">Detail materi</span><button class="dlg__close" type="button" aria-label="Tutup"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div><div class="dlg__body"></div></div></dialog>
+<script src="assets/data.js"></script>
+<script src="assets/articles.js"></script>
+<script src="assets/demos.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
