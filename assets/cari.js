@@ -20,6 +20,9 @@
   const css = `.seek{position:relative;display:flex;align-items:center;gap:.55rem;width:min(560px,100%);min-height:50px;margin:0 auto 1.4rem;padding:0 .5rem 0 1rem;border:1px solid var(--rule-2);border-radius:14px;background:rgba(var(--base-rgb),.72);transition:border-color .2s,box-shadow .2s}
 .layout .seek{margin:0 0 1.1rem;width:100%}
 .seek:focus-within{border-color:var(--brass);box-shadow:0 0 0 4px rgba(200,164,106,.12)}
+.seek{position:sticky;top:calc(10px + env(safe-area-inset-top,0px));z-index:20;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.seek--stuck{background:rgba(var(--base-rgb),.94);box-shadow:0 14px 30px -18px rgba(0,0,0,.85)}
+.seek--stuck:focus-within{box-shadow:0 0 0 4px rgba(200,164,106,.12),0 14px 30px -18px rgba(0,0,0,.85)}
 .seek__ico{flex:none;color:var(--dim)}
 .seek:focus-within .seek__ico,.seek--on .seek__ico{color:var(--brass-hi)}
 .seek__in{flex:1;min-width:0;height:48px;border:0;outline:0;background:transparent;color:var(--paper);font:inherit;font-size:1rem}
@@ -87,6 +90,11 @@ mark{background:rgba(200,164,106,.28);color:inherit;border-radius:3px;padding:0 
     });
     document.addEventListener("click", (e) => { const b = e.target.closest("[data-try]"); if (b) { input.value = b.dataset.try; sync(true); input.focus(); } });
     clear.hidden = !input.value; box.classList.toggle("seek--on", !!input.value);
+    /* Tandai saat kolom cari menempel di atas layar, untuk bayangan dan latar yang lebih pekat. */
+    let raf = 0;
+    const stuck = () => { raf = 0; const top = parseFloat(getComputedStyle(box).top) || 0; box.classList.toggle("seek--stuck", box.getBoundingClientRect().top <= top + 1 && scrollY > 0); };
+    addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(stuck); }, { passive: true });
+    addEventListener("resize", stuck); stuck();
     return { get q() { return input.value.trim(); }, set(v) { input.value = v; sync(false); }, box };
   };
 
