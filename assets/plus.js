@@ -118,7 +118,26 @@
 .tray__ft button:hover{color:var(--paper);border-color:var(--brass)}
 .tray__ft .tray__go{background:var(--brass);border-color:var(--brass);color:var(--ink-0);font-weight:600}
 .tray__ft .tray__go:hover{background:var(--brass-hi);color:var(--ink-0)}
-@media (max-width:560px){.tray__sheet{left:8px;right:8px;width:auto;bottom:calc(8px + env(safe-area-inset-bottom,0px));max-height:82vh}}
+.tray__more{display:none}
+.tray-open .toastp{display:none}
+@media (max-width:560px){
+.tray{left:12px;right:12px}
+.tray__pill{width:100%;min-height:54px;padding:.4rem .5rem .4rem 1.1rem;font-size:1rem;border-radius:16px}
+.tray__pill b{flex:1;text-align:left}
+.tray__more{display:inline;color:var(--brass-hi);font-size:.88rem}
+.tray__sheet{left:0;right:0;bottom:0;width:auto;height:88vh;height:88dvh;max-height:none;border-radius:20px 20px 0 0;border-bottom:0;padding-bottom:env(safe-area-inset-bottom,0px)}
+.tray__sheet::before{content:"";align-self:center;width:42px;height:4px;margin-top:8px;border-radius:2px;background:var(--rule-2)}
+.tray__hd{padding:.7rem 1.1rem .8rem}
+.tray__hd b{font-size:1.12rem}
+.tray__hd small{font-size:.86rem}
+.tray__list{padding:.3rem 1.1rem}
+.tray__list summary{min-height:56px;font-size:1rem}
+.tray__list summary small{font-size:.82rem}
+.tray__body .pv{font-size:.95rem}
+.tray__ft{padding:.8rem 1.1rem 1rem}
+.tray__ft button{min-height:48px;font-size:.92rem}
+.has-tray .foot{padding-bottom:5.5rem}
+}
 .peek{position:fixed;z-index:50;width:340px;max-width:calc(100% - 24px);padding:1rem 1.1rem;border:1px solid var(--rule-2);border-top:2px solid var(--tone,var(--brass));border-radius:12px;background:var(--ink-1);box-shadow:0 24px 50px -22px rgba(0,0,0,.9);opacity:0;transform:translateY(4px);transition:opacity .18s,transform .18s;pointer-events:none}
 .peek--on{opacity:1;transform:none;pointer-events:auto}
 .peek__h{display:flex;justify-content:space-between;gap:1rem;margin:0 0 .6rem;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--tone,var(--brass))}
@@ -351,13 +370,14 @@
     let pk = store.get("acl-paket", []).filter((id) => byId(id));
     const tray = document.createElement("div");
     tray.className = "tray";
-    tray.innerHTML = '<button type="button" class="tray__pill" aria-expanded="false" aria-controls="tray-sheet">' + ICON.check + '<b>Paket saya</b><span class="tray__c">0</span></button>'
+    tray.innerHTML = '<button type="button" class="tray__pill" aria-expanded="false" aria-controls="tray-sheet">' + ICON.check + '<b>Paket saya</b><span class="tray__more">Lihat isi</span><span class="tray__c">0</span></button>'
       + '<div class="tray__sheet" id="tray-sheet" role="dialog" aria-label="Paket saya" hidden><div class="tray__hd"><div><b class="tray__n">Paket saya</b><small>Ketuk judul untuk melihat isinya. Unduh untuk menyimpan semuanya jadi satu catatan.</small></div><button type="button" class="tray__close" data-t="tutup" aria-label="Tutup paket">✕</button></div>'
       + '<ul class="tray__list"></ul><div class="tray__ft"><button type="button" class="tray__go" data-t="unduh">Unduh catatan</button><button type="button" data-t="salin">Salin teks</button><button type="button" data-t="kosong" aria-label="Kosongkan paket">Kosongkan</button></div></div>';
     document.body.appendChild(tray);
     const list = $(".tray__list", tray), sheet = $(".tray__sheet", tray), pill = $(".tray__pill", tray);
     const openSheet = (on) => {
       sheet.hidden = !on; tray.classList.toggle("tray--open", on); pill.setAttribute("aria-expanded", on);
+      document.documentElement.classList.toggle("tray-open", on); if (on && toastEl) toastEl.classList.remove("toastp--on");
       if (on) { const d = $("details", list); if (d && !$("details[open]", list)) d.open = true; $$(".calc", list).forEach(calc); $(".tray__close", tray).focus({ preventScroll: true }); }
     };
     pill.addEventListener("click", () => openSheet(true));
@@ -391,6 +411,7 @@
       });
       const n = pk.length;
       tray.classList.toggle("tray--on", n > 0);
+      document.documentElement.classList.toggle("has-tray", n > 0);
       $(".tray__c", tray).textContent = n;
       pill.setAttribute("aria-label", "Buka paket saya, " + n + " resource");
       $(".tray__n", tray).textContent = "Paket saya · " + n + " resource";
