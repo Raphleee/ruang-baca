@@ -87,22 +87,38 @@
 .pk[aria-checked="true"]{background:var(--tone,var(--brass));border-color:var(--tone,var(--brass));color:var(--ink-0)}
 .card__top{align-items:center}
 .card--pk{box-shadow:inset 0 0 0 1px var(--tone,var(--brass))!important}
-.tray{position:fixed;z-index:45;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translate(-50%,140%);width:min(720px,calc(100% - 24px));border:1px solid var(--rule-2);border-radius:16px;background:rgba(var(--base-rgb),.96);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 24px 50px -24px rgba(0,0,0,.9);transition:transform .3s}
-.tray--on{transform:translate(-50%,0)}
-.has-tray .foot{padding-bottom:9rem}
-.tray__bar{display:flex;align-items:center;gap:.5rem;padding:.55rem .6rem .55rem 1rem;flex-wrap:wrap}
-.tray__n{flex:1;min-width:8rem;color:var(--paper);font-size:.92rem}
-.tray__n small{display:block;color:var(--dim);font-size:.78rem}
-.tray button{font:inherit;font-size:.86rem;min-height:38px;padding:.3rem .85rem;border-radius:9px;border:1px solid var(--rule-2);background:transparent;color:var(--paper-2);cursor:pointer}
-.tray button:hover{color:var(--paper);border-color:var(--brass)}
-.tray .tray__go{background:var(--brass);border-color:var(--brass);color:var(--ink-0);font-weight:600}
-.tray .tray__go:hover{background:var(--brass-hi);color:var(--ink-0)}
-.tray__list{list-style:none;margin:0;padding:0 1rem .6rem;display:grid;gap:2px;max-height:40vh;overflow:auto}
-.tray__list li{display:flex;align-items:center;gap:.6rem;padding:.4rem 0;border-top:1px solid var(--rule);font-size:.88rem;color:var(--paper-2)}
-.tray__list li span{flex:1}
-.tray__list li small{color:var(--dim)}
-.tray__list .tray__x{min-height:30px;padding:0 .6rem}
-@media (max-width:560px){.tray__bar{display:grid;grid-template-columns:1fr 1fr;gap:.4rem}.tray__n{grid-column:1/-1}.tray__n small{display:none}.tray__bar button{padding:.3rem .5rem}}
+.tray{position:fixed;z-index:45;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateY(160%);transition:transform .3s}
+.tray--on{transform:none}
+.tray__pill{display:inline-flex;align-items:center;gap:.5rem;min-height:46px;padding:.35rem .5rem .35rem .9rem;border:1px solid var(--brass);border-radius:999px;background:var(--ink-1);color:var(--paper);font:inherit;font-size:.9rem;cursor:pointer;box-shadow:0 14px 34px -14px rgba(0,0,0,.9)}
+.tray__pill svg{width:16px;height:16px;color:var(--brass-hi)}
+.tray__c{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 .4rem;border-radius:999px;background:var(--brass);color:var(--ink-0);font-weight:600;font-size:.84rem}
+.tray--open .tray__pill{visibility:hidden}
+.tray__sheet{position:fixed;z-index:46;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));width:min(460px,calc(100vw - 24px));max-height:min(78vh,640px);display:flex;flex-direction:column;border:1px solid var(--rule-2);border-radius:16px;background:var(--ink-1);box-shadow:0 30px 60px -20px rgba(0,0,0,.95)}
+.tray__sheet[hidden]{display:none}
+.tray__hd{display:flex;align-items:flex-start;gap:.6rem;padding:.9rem 1rem .7rem;border-bottom:1px solid var(--rule)}
+.tray__hd div{flex:1}
+.tray__hd b{color:var(--paper);font-size:1rem}
+.tray__hd small{display:block;margin-top:.2rem;color:var(--dim);font-size:.8rem;line-height:1.45}
+.tray button{font:inherit;cursor:pointer}
+.tray__close{width:36px;height:36px;flex:none;border:1px solid var(--rule-2);border-radius:50%;background:transparent;color:var(--paper-2);font-size:1rem!important;line-height:1}
+.tray__list{list-style:none;margin:0;padding:.3rem 1rem;overflow:auto;flex:1;overscroll-behavior:contain}
+.tray__list li{border-bottom:1px solid var(--rule);padding:.15rem 0}
+.tray__list li:last-child{border-bottom:0}
+.tray__list summary{display:flex;align-items:center;gap:.6rem;min-height:46px;cursor:pointer;list-style:none;color:var(--paper);font-size:.92rem}
+.tray__list summary::-webkit-details-marker{display:none}
+.tray__list summary::after{content:"";width:8px;height:8px;margin-right:4px;border-right:1.5px solid var(--dim);border-bottom:1.5px solid var(--dim);transform:rotate(45deg);transition:transform .2s;flex:none}
+.tray__list details[open] summary::after{transform:rotate(-135deg)}
+.tray__list summary span{flex:1}
+.tray__list summary small{display:block;color:var(--dim);font-size:.76rem}
+.tray__body{padding:.2rem 0 .8rem}
+.tray__x{margin-top:.6rem;min-height:34px;padding:0 .8rem;border:1px solid var(--rule-2);border-radius:8px;background:transparent;color:var(--dim);font-size:.82rem!important}
+.tray__x:hover{color:var(--paper);border-color:var(--brass)}
+.tray__ft{display:grid;grid-template-columns:1.3fr 1fr auto;gap:.45rem;padding:.7rem 1rem .9rem;border-top:1px solid var(--rule)}
+.tray__ft button{min-height:42px;padding:.3rem .7rem;border-radius:9px;border:1px solid var(--rule-2);background:transparent;color:var(--paper-2);font-size:.86rem}
+.tray__ft button:hover{color:var(--paper);border-color:var(--brass)}
+.tray__ft .tray__go{background:var(--brass);border-color:var(--brass);color:var(--ink-0);font-weight:600}
+.tray__ft .tray__go:hover{background:var(--brass-hi);color:var(--ink-0)}
+@media (max-width:560px){.tray__sheet{left:8px;right:8px;width:auto;bottom:calc(8px + env(safe-area-inset-bottom,0px));max-height:82vh}}
 .peek{position:fixed;z-index:50;width:340px;max-width:calc(100% - 24px);padding:1rem 1.1rem;border:1px solid var(--rule-2);border-top:2px solid var(--tone,var(--brass));border-radius:12px;background:var(--ink-1);box-shadow:0 24px 50px -22px rgba(0,0,0,.9);opacity:0;transform:translateY(4px);transition:opacity .18s,transform .18s;pointer-events:none}
 .peek--on{opacity:1;transform:none;pointer-events:auto}
 .peek__h{display:flex;justify-content:space-between;gap:1rem;margin:0 0 .6rem;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--tone,var(--brass))}
@@ -334,10 +350,20 @@
     /* ---- Racik paket ---- */
     let pk = store.get("acl-paket", []).filter((id) => byId(id));
     const tray = document.createElement("div");
-    tray.className = "tray"; tray.setAttribute("role", "region"); tray.setAttribute("aria-label", "Paket saya");
-    tray.innerHTML = '<div class="tray__bar"><span class="tray__n"></span><button type="button" data-t="lihat" aria-expanded="false">Lihat isi</button><button type="button" data-t="salin">Salin semua</button><button type="button" class="tray__go" data-t="unduh">Unduh paket</button><button type="button" data-t="kosong">Kosongkan</button></div><ul class="tray__list" hidden></ul>';
+    tray.className = "tray";
+    tray.innerHTML = '<button type="button" class="tray__pill" aria-expanded="false" aria-controls="tray-sheet">' + ICON.check + '<b>Paket saya</b><span class="tray__c">0</span></button>'
+      + '<div class="tray__sheet" id="tray-sheet" role="dialog" aria-label="Paket saya" hidden><div class="tray__hd"><div><b class="tray__n">Paket saya</b><small>Ketuk judul untuk melihat isinya. Unduh untuk menyimpan semuanya jadi satu catatan.</small></div><button type="button" class="tray__close" data-t="tutup" aria-label="Tutup paket">✕</button></div>'
+      + '<ul class="tray__list"></ul><div class="tray__ft"><button type="button" class="tray__go" data-t="unduh">Unduh catatan</button><button type="button" data-t="salin">Salin teks</button><button type="button" data-t="kosong" aria-label="Kosongkan paket">Kosongkan</button></div></div>';
     document.body.appendChild(tray);
-    const list = $(".tray__list", tray);
+    const list = $(".tray__list", tray), sheet = $(".tray__sheet", tray), pill = $(".tray__pill", tray);
+    const openSheet = (on) => {
+      sheet.hidden = !on; tray.classList.toggle("tray--open", on); pill.setAttribute("aria-expanded", on);
+      if (on) { const d = $("details", list); if (d && !$("details[open]", list)) d.open = true; $$(".calc", list).forEach(calc); $(".tray__close", tray).focus({ preventScroll: true }); }
+    };
+    pill.addEventListener("click", () => openSheet(true));
+    /* Menutup sendiri saat mengetuk di luar atau menekan Esc */
+    document.addEventListener("pointerdown", (e) => { if (!sheet.hidden && !tray.contains(e.target) && !e.target.closest(".pk")) openSheet(false); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !sheet.hidden) { openSheet(false); pill.focus(); } });
     const text = () => {
       const out = ["# Paket saya, AI Creator Labs", "", "Dirakit dari portal AI Creator Labs, " + new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" }) + ".", ""];
       pk.map(byId).forEach((r, i) => {
@@ -363,12 +389,15 @@
         b.title = on ? "Keluarkan dari paket" : "Masukkan ke paket";
         card.classList.toggle("card--pk", on);
       });
-      const n = pk.length, menit = n * 4;
+      const n = pk.length;
       tray.classList.toggle("tray--on", n > 0);
-      document.documentElement.classList.toggle("has-tray", n > 0);
-      $(".tray__n", tray).innerHTML = "<b>Paket saya</b> · " + n + " resource<small>Siap disalin atau diunduh sebagai satu berkas, sekitar " + menit + " menit baca</small>";
-      list.innerHTML = pk.map(byId).map((r) => '<li><span>' + esc(r.title) + ' <small>' + esc(r.cat) + '</small></span><button type="button" class="tray__x" data-x="' + r.id + '" aria-label="Keluarkan ' + esc(r.title) + '">Keluarkan</button></li>').join("");
-      if (!n) { list.hidden = true; $('[data-t="lihat"]', tray).setAttribute("aria-expanded", "false"); $('[data-t="lihat"]', tray).textContent = "Lihat isi"; }
+      $(".tray__c", tray).textContent = n;
+      pill.setAttribute("aria-label", "Buka paket saya, " + n + " resource");
+      $(".tray__n", tray).textContent = "Paket saya · " + n + " resource";
+      const was = $$("details[open]", list).map((d) => d.dataset.id);
+      list.innerHTML = pk.map(byId).map((r) => '<li><details data-id="' + r.id + '"' + (was.includes(r.id) ? " open" : "") + '><summary><span>' + esc(r.title) + '<small>' + esc(r.cat) + ' · ' + esc(r.format) + '</small></span></summary><div class="tray__body">' + pvHtml(r) + '<button type="button" class="tray__x" data-x="' + r.id + '">Keluarkan dari paket</button></div></details></li>').join("");
+      $$(".calc", list).forEach(calc);
+      if (!n) openSheet(false);
       const db = dBody && dBody.querySelector("[data-pk-dlg]");
       if (db) { const on = pk.includes(db.dataset.pkDlg); db.textContent = on ? "Ada di paket ✓" : "Masukkan ke paket"; db.setAttribute("aria-pressed", on); }
     };
@@ -389,8 +418,8 @@
     const copy = async (s) => { try { await navigator.clipboard.writeText(s); return true; } catch (e) { const t = document.createElement("textarea"); t.value = s; t.style.position = "fixed"; t.style.opacity = "0"; document.body.appendChild(t); t.select(); let ok = false; try { ok = document.execCommand("copy"); } catch (x) {} t.remove(); return ok; } };
     tray.addEventListener("click", async (e) => {
       const x = e.target.closest("[data-x]"); if (x) { togglePk(x.dataset.x); return; }
-      const t = (e.target.closest("[data-t]") || {}).dataset; if (!t) return;
-      if (t.t === "lihat") { list.hidden = !list.hidden; e.target.setAttribute("aria-expanded", !list.hidden); e.target.textContent = list.hidden ? "Lihat isi" : "Tutup"; }
+      const t = (e.target.closest("[data-t]") || {}).dataset; if (!t || !t.t) return;
+      if (t.t === "tutup") { openSheet(false); pill.focus({ preventScroll: true }); }
       if (t.t === "salin") toast((await copy(text())) ? "Isi paket tersalin. Tempel di catatan atau dokumenmu." : "Gagal menyalin. Coba tombol unduh.");
       if (t.t === "unduh") { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text()], { type: "text/markdown;charset=utf-8" })); a.download = "paket-ai-creator-labs.md"; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); toast("Paket diunduh sebagai paket-ai-creator-labs.md"); }
       if (t.t === "kosong") { pk = []; paintPk(); toast("Paket dikosongkan."); }
