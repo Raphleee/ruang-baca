@@ -18,6 +18,7 @@
   /* Bintik cahaya versi ringan: kanvas #particles diambil alih sebelum app.js berjalan.
      Titik cahaya digambar sekali ke kanvas kecil lalu ditempel, bukan membuat gradien baru tiap frame. */
   const pv = new MutationObserver(() => {
+    const sc = document.getElementById("scene"); if (sc) { sc.id = "scene-r"; window.__aclSc = sc; }
     const cv = document.getElementById("particles"); if (!cv) return;
     pv.disconnect(); cv.id = "particles-r"; cv.className = "pt"; window.__aclPt = cv;
   });
@@ -55,7 +56,45 @@
     addEventListener("resize", () => { make(); if (still) draw(false); });
     document.addEventListener("visibilitychange", () => { if (still) return; cancelAnimationFrame(raf); if (!document.hidden) loop(); });
   };
-  const redraw = () => { const ev = new Event("resize"); ev.aclGaya = true; dispatchEvent(ev); if (window.__aclMote) window.__aclMote(); };
+  /* Cahaya latar: isinya serba buram, jadi cukup dilukis di kanvas setengah ukuran lalu diperbesar browser.
+     Hasilnya sama di mata, tapi kerja saat halaman dibuka jauh lebih ringan (tidak tersendat saat pindah halaman). */
+  const scene = () => {
+    const cv = window.__aclSc, T = window.ACL_TIME; if (!cv || !T) return;
+    const ctx = cv.getContext("2d"), Q = .5;
+    const rnd = ((seed) => () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296))(191120634);
+    const discs = Array.from({ length: 13 }, () => ({ x: rnd(), y: rnd() * .75, r: 18 + rnd() * 46, k: rnd() }));
+    let lw = -1, lh = -1;
+    const draw = () => {
+      const w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return;
+      cv.width = Math.ceil(w * Q); cv.height = Math.ceil(h * Q); ctx.setTransform(Q, 0, 0, Q, 0, 0); lw = w; lh = h;
+      ctx.fillStyle = getComputedStyle(root).getPropertyValue("--ink-0").trim() || "#141019"; ctx.fillRect(0, 0, w, h);
+      const glow = (x, y, rx, ry, col, a) => {
+        const m = Math.max(rx, ry), g = ctx.createRadialGradient(x, y, 0, x, y, m);
+        g.addColorStop(0, col.replace("A", a)); g.addColorStop(1, col.replace("A", 0));
+        ctx.save(); ctx.translate(x, y); ctx.scale(rx / m, ry / m); ctx.translate(-x, -y); ctx.fillStyle = g; ctx.fillRect(x - m, y - m, m * 2, m * 2); ctx.restore();
+      };
+      const TP = T.p;
+      glow(w * .72, h * .18, w * .42, h * .55, "rgba(" + TP.glow + ",A)", .42);
+      glow(w * .5, h * .05, w * .3, h * .3, "rgba(" + TP.glow2 + ",A)", .22);
+      glow(w * .14, h * .78, w * .32, h * .36, "rgba(232,190,160,A)", .26);
+      glow(w * .9, h * .85, w * .25, h * .3, "rgba(120,100,170,A)", .18);
+      ctx.save(); ctx.filter = "blur(" + 28 * Q + "px)"; ctx.fillStyle = "rgba(200,190,245,.10)";
+      [[.6, .06], [.71, .06], [.82, .06]].forEach(([x, y]) => { ctx.beginPath(); ctx.roundRect(w * x, h * y, w * .085, h * .5, [w * .04, w * .04, 6, 6]); ctx.fill(); });
+      ctx.restore();
+      const cols = ["205,195,245", "230,190,200", "200,205,230", "235,210,190"];
+      ctx.save(); ctx.filter = "blur(" + 4 * Q + "px)";
+      discs.forEach((d) => {
+        const x = d.x * w, y = d.y * h, r = d.r * Math.min(1.4, w / 1200 + .4), c = cols[Math.floor(d.k * 4)], a = .025 + d.k * .07;
+        const g = ctx.createRadialGradient(x, y, r * .2, x, y, r);
+        g.addColorStop(0, "rgba(" + c + "," + a * .6 + ")"); g.addColorStop(.85, "rgba(" + c + "," + a + ")"); g.addColorStop(1, "rgba(" + c + ",0)");
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+      });
+      ctx.restore();
+    };
+    window.__aclScene = draw; draw(); T.on(draw);
+    let t; addEventListener("resize", () => { clearTimeout(t); t = setTimeout(() => { if (cv.clientWidth !== lw || cv.clientHeight !== lh) draw(); }, 150); });
+  };
+  const redraw = () => { const ev = new Event("resize"); ev.aclGaya = true; dispatchEvent(ev); if (window.__aclScene) window.__aclScene(); if (window.__aclMote) window.__aclMote(); };
   const css = `.topbar{flex-wrap:nowrap;gap:.6rem}
 .brand{white-space:nowrap;flex:0 0 auto}
 .topbar__note.waktu{white-space:nowrap;flex:0 0 auto}
@@ -72,10 +111,37 @@ html{transition:background-color .3s}
 @media (max-width:640px){.topbar{flex-wrap:wrap;row-gap:.55rem;padding-bottom:.6rem}.topbar__note.waktu{order:3;flex:1 0 100%;justify-content:center;margin:0}}
 /* HP: lepas efek yang berat digambar ulang tiap gulir/frame */
 .atmos .pt{position:absolute;inset:0;width:100%;height:100%}
+#scene-r{position:absolute;inset:0;width:100%;height:100%;transition:opacity .6s ease}html.lamp-off #scene-r{filter:brightness(.6) saturate(.8)}
 @media (pointer:coarse){.atmos{bottom:auto;height:100lvh}}
+/* Pindah halaman: halaman lama memudar, halaman baru naik pelan. Latar dan bilah atas tetap diam. */
+@view-transition{navigation:auto}
+html{background:var(--ink-0)}
+.atmos{view-transition-name:acl-latar}
+.topbar{view-transition-name:acl-atas}
+.inner-head .tabs{view-transition-name:acl-tab}
+::view-transition-group(root),::view-transition-group(acl-tab){animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+::view-transition-old(root){animation:acl-keluar .24s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:acl-masuk .5s cubic-bezier(.2,.7,.2,1) .06s both}
+::view-transition-old(acl-latar),::view-transition-old(acl-atas){display:none}
+::view-transition-new(acl-latar),::view-transition-new(acl-atas){animation:none}
+::view-transition-old(acl-tab){animation:acl-pudar .3s ease both}
+::view-transition-new(acl-tab){animation:acl-pudar .38s ease reverse both}
+@keyframes acl-keluar{to{opacity:0;transform:translateY(-8px)}}
+@keyframes acl-masuk{from{opacity:0;transform:translateY(14px)}}
+@keyframes acl-pudar{to{opacity:0}}
+.acl-vt .enter>*{animation:none}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 
 @media (max-width:820px),(pointer:coarse){.grain{display:none}.seek{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.seek--stuck{background:var(--ink-0)!important}}`;
   const st = document.createElement("style"); st.id = "acl-gaya-css"; st.textContent = css; document.head.appendChild(st);
+  /* Halaman yang mungkin dibuka berikutnya diambil lebih dulu; saat jari/kursor menekan tautan, halaman disiapkan di belakang. */
+  if (HTMLScriptElement.supports && HTMLScriptElement.supports("speculationrules")) {
+    const sr = document.createElement("script"); sr.type = "speculationrules";
+    sr.textContent = JSON.stringify({ prefetch: [{ urls: ["index.html", "resources.html", "knowledges.html", "articles.html"], eagerness: "eager" }], prerender: [{ where: { and: [{ href_matches: "/*" }, { not: { selector_matches: "[download],[target=_blank]" } }] }, eagerness: "conservative" }] });
+    document.head.appendChild(sr);
+  }
+  /* Saat transisi berjalan, animasi naik bawaan judul tidak diulang agar tidak dobel. */
+  addEventListener("pagereveal", (e) => { if (!e.viewTransition) return; root.classList.add("acl-vt"); e.viewTransition.finished.finally(() => root.classList.remove("acl-vt")); });
   const dot = (p) => '<i style="--a:' + p[2] + ";--b:" + p[3] + '"></i>';
   const build = () => {
     const bar = document.querySelector(".topbar"); if (!bar || bar.querySelector(".palet")) return;
@@ -111,6 +177,6 @@ html{transition:background-color .3s}
   /* Jika huruf HP diperbesar dan bilah atas tidak muat, sembunyikan jam agar merek tetap satu baris. */
   const fit = () => { const bar = document.querySelector(".topbar"); if (!bar) return; bar.classList.remove("topbar--sempit"); if (bar.scrollWidth > bar.clientWidth + 1) bar.classList.add("topbar--sempit"); };
   st.textContent += "\n.topbar--sempit .waktu span{display:none!important}.topbar--sempit{gap:.4rem}.topbar--sempit .waktu{padding-inline:.6rem!important}.topbar--sempit .brand{font-size:.95rem}.topbar--sempit .brand b{letter-spacing:-.01em}";
-  const ready = () => { particles(); build(); fit(); setTimeout(fit, 300); addEventListener("resize", fit); if (document.fonts) document.fonts.ready.then(fit); if (cur !== "3") redraw(); };
+  const ready = () => { scene(); particles(); build(); fit(); setTimeout(fit, 300); addEventListener("resize", fit); if (document.fonts) document.fonts.ready.then(fit); if (cur !== "3") redraw(); };
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", ready) : ready();
 })();
