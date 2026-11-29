@@ -116,19 +116,19 @@ html{transition:background-color .3s}
 /* Pindah halaman: halaman lama memudar, halaman baru naik pelan. Latar dan bilah atas tetap diam. */
 @view-transition{navigation:auto}
 html{background:var(--ink-0)}
-.atmos{view-transition-name:acl-latar}
+#main{view-transition-name:acl-isi}
+.foot{view-transition-name:acl-kaki}
 .topbar{view-transition-name:acl-atas}
-.inner-head .tabs{view-transition-name:acl-tab}
-::view-transition-group(root),::view-transition-group(acl-tab){animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
-::view-transition-old(root){animation:acl-keluar .24s cubic-bezier(.4,0,1,1) both}
-::view-transition-new(root){animation:acl-masuk .5s cubic-bezier(.2,.7,.2,1) .06s both}
-::view-transition-old(acl-latar),::view-transition-old(acl-atas){display:none}
-::view-transition-new(acl-latar),::view-transition-new(acl-atas){animation:none}
-::view-transition-old(acl-tab){animation:acl-pudar .3s ease both}
-::view-transition-new(acl-tab){animation:acl-pudar .38s ease reverse both}
-@keyframes acl-keluar{to{opacity:0;transform:translateY(-8px)}}
-@keyframes acl-masuk{from{opacity:0;transform:translateY(14px)}}
-@keyframes acl-pudar{to{opacity:0}}
+::view-transition-old(root){display:none}
+::view-transition-new(root){animation:none}
+::view-transition-group(acl-isi),::view-transition-group(acl-kaki){animation:none}
+::view-transition-old(acl-isi),::view-transition-old(acl-kaki){animation:acl-keluar .22s cubic-bezier(.4,0,.6,1) both}
+::view-transition-new(acl-isi),::view-transition-new(acl-kaki){animation:acl-masuk .44s cubic-bezier(.2,.7,.2,1) both}
+::view-transition-group(acl-atas){animation-duration:.25s}
+.page>*:not(.topbar){transition:opacity .16s cubic-bezier(.4,0,.2,1)}
+.acl-pergi .page>*:not(.topbar){opacity:.55}
+@keyframes acl-keluar{to{opacity:0}}
+@keyframes acl-masuk{from{opacity:0;transform:translateY(12px)}}
 .acl-vt .enter>*{animation:none}
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 
@@ -140,8 +140,20 @@ html{background:var(--ink-0)}
     sr.textContent = JSON.stringify({ prefetch: [{ urls: ["index.html", "resources.html", "knowledges.html", "articles.html"], eagerness: "eager" }], prerender: [{ where: { and: [{ href_matches: "/*" }, { not: { selector_matches: "[download],[target=_blank]" } }] }, eagerness: "conservative" }] });
     document.head.appendChild(sr);
   }
+  /* Begitu tautan diketuk, isi halaman langsung mulai meredup, jadi tidak ada jeda diam sebelum halaman baru tampil. */
+  let pergiT;
+  document.addEventListener("click", (e) => {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest && e.target.closest("a[href]"); if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
+    const u = new URL(a.href, location.href); if (u.origin !== location.origin) return;
+    if (u.pathname === location.pathname && u.search === location.search) return;
+    root.classList.add("acl-pergi"); clearTimeout(pergiT); pergiT = setTimeout(() => root.classList.remove("acl-pergi"), 2500);
+    /* Browser membekukan tampilan halaman lama begitu pindah dimulai; jadi redup dimainkan dulu sesaat, baru pindah. */
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "onpagereveal" in window) { e.preventDefault(); setTimeout(() => location.assign(a.href), 120); }
+  });
+  addEventListener("pageshow", () => root.classList.remove("acl-pergi"));
   /* Saat transisi berjalan, animasi naik bawaan judul tidak diulang agar tidak dobel. */
-  addEventListener("pagereveal", (e) => { if (!e.viewTransition) return; root.classList.add("acl-vt"); e.viewTransition.finished.finally(() => root.classList.remove("acl-vt")); });
+  addEventListener("pagereveal", (e) => { if (!e.viewTransition) return; root.classList.add("acl-vt"); });
   const dot = (p) => '<i style="--a:' + p[2] + ";--b:" + p[3] + '"></i>';
   const build = () => {
     const bar = document.querySelector(".topbar"); if (!bar || bar.querySelector(".palet")) return;
